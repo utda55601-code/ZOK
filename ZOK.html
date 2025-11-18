@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZOK STORE</title>
+
+<style>
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #0d0d0d;
+    color: #fff;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+}
+
+/* الهيدر */
+header {
+    background: linear-gradient(90deg, #6a0dad, #9400ff);
+    padding: 20px;
+    font-size: 32px;
+    font-weight: bold;
+}
+
+/* البطاقات */
+.card {
+    background: #161616;
+    border: 2px solid #6a0dad;
+    padding: 15px;
+    border-radius: 18px;
+    width: 90%;
+    max-width: 450px;
+    margin: 15px auto;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+/* المحتوى */
+.panel {
+    display: none;
+    background: #1a1a1a;
+    border: 2px solid #6a0dad;
+    border-top: none;
+    padding: 15px;
+    width: 90%;
+    max-width: 450px;
+    margin: -10px auto 20px auto;
+    border-radius: 0 0 18px 18px;
+    font-size: 18px;
+    text-align: right;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background: #6a0dad;
+    border: none;
+    color: #fff;
+    font-size: 18px;
+    margin-top: 10px;
+    border-radius: 10px;
+}
+button:hover {
+    background: #8b00ff;
+}
+
+input, textarea {
+    width: 95%;
+    padding: 10px;
+    background: #0f0f0f;
+    border: 1px solid #6a0dad;
+    border-radius: 10px;
+    color: #fff;
+    margin-top: 10px;
+}
+
+.chat-box {
+    background: #111;
+    padding: 10px;
+    height: 200px;
+    overflow-y: auto;
+    border-radius: 10px;
+}
+.chat-msg {
+    background: #222;
+    padding: 10px;
+    border-radius: 10px;
+    margin: 8px 0;
+}
+
+.payment-page {
+    display: none;
+    padding: 20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>🔥 متجر ZOK الرسمي 🔥</header>
+
+
+<!-- ========== الفلوس ========== -->
+<div class="card">💰 الفلوس</div>
+<div class="panel">
+    <p>500K = 10 ريال <button onclick="pay('500K فلوس',10)">شراء الآن</button></p>
+    <p>1M = 20 ريال <button onclick="pay('1M فلوس',20)">شراء الآن</button></p>
+    <p>2M = 40 ريال <button onclick="pay('2M فلوس',40)">شراء الآن</button></p>
+    <p>3M = 60 ريال <button onclick="pay('3M فلوس',60)">شراء الآن</button></p>
+    <p>4M = 80 ريال <button onclick="pay('4M فلوس',80)">شراء الآن</button></p>
+    <p>5M = 100 ريال <button onclick="pay('5M فلوس',100)">شراء الآن</button></p>
+    <p>6M = 120 ريال <button onclick="pay('6M فلوس',120)">شراء الآن</button></p>
+    <p>7M = 140 ريال <button onclick="pay('7M فلوس',140)">شراء الآن</button></p>
+</div>
+
+
+<!-- ========== الأسلحة ========== -->
+<div class="card">🔫 الأسلحة</div>
+<div class="panel">
+    <p>أكي ذهبي = 30 ريال <button onclick="pay('AK ذهبي',30)">شراء الآن</button></p>
+    <p>أوبيجي ذهبي = 35 ريال <button onclick="pay('OPG ذهبي',35)">شراء الآن</button></p>
+    <p>ريمي ذهبي = 30 ريال <button onclick="pay('Remy ذهبي',30)">شراء الآن</button></p>
+    <p>MP5 ذهبي = 25 ريال <button onclick="pay('MP5 ذهبي',25)">شراء الآن</button></p>
+    <p>دراكو بنفسجي = 4 ريال <button onclick="pay('Draco بنفسجي',4)">شراء الآن</button></p>
+    <p>M16 ذهبي = 33 ريال <button onclick="pay('M16 ذهبي',33)">شراء الآن</button></p>
+    <p>سهم ذهبي = 20 ريال <button onclick="pay('سهم ذهبي',20)">شراء الآن</button></p>
+    <p>سنايبر بنفسجي = 9 ريال <button onclick="pay('سنايبر بنفسجي',9)">شراء الآن</button></p>
+    <p>الاكوند أحمر = 50 ريال <button onclick="pay('الاكوند أحمر',50)">شراء الآن</button></p>
+</div>
+
+
+<!-- ========== خدمة العملاء ========== -->
+<div class="card">🎧 خدمة العملاء</div>
+<div class="panel">
+    <input type="text" id="s_name" placeholder="اسمك">
+    <input type="text" id="s_phone" placeholder="رقم الجوال">
+    <textarea id="s_msg" rows="3" placeholder="تفاصيل الطلب…"></textarea>
+    <a href="https://wa.me/966541478280" target="_blank">
+        <button>التواصل عبر واتساب</button>
+    </a>
+</div>
+
+
+<!-- ========== شات داخلي ========== -->
+<div class="card">💬 شات العملاء</div>
+<div class="panel">
+    <div class="chat-box" id="chatBox">
+        <div class="chat-msg">مرحباً 👋 كيف أقدر أخدمك؟</div>
+    </div>
+    <input type="text" id="chatInput" placeholder="اكتب رسالة…">
+    <button onclick="sendChat()">إرسال</button>
+</div>
+
+
+<!-- ========== صفحة الدفع داخل نفس الملف ========== -->
+<div id="payPage" class="payment-page">
+    <h2>💳 صفحة الدفع</h2>
+
+    <h3 id="pName"></h3>
+    <h3 id="pPrice"></h3>
+
+    <input type="text" id="fullName" placeholder="الاسم الكامل">
+    <input type="text" id="mobile" placeholder="رقم الجوال">
+    <input type="email" id="email" placeholder="الإيميل">
+
+    <button onclick="finishPay()">تأكيد الدفع</button>
+
+    <p id="doneMsg" style="color:#44ff44; font-size:20px; margin-top:20px;"></p>
+    <button onclick="backStore()">⬅ الرجوع للمتجر</button>
+</div>
+
+<script>
+
+/* فتح و إغلاق القوائم */
+var cards = document.getElementsByClassName("card");
+for (let i = 0; i < cards.length; i++) {
+    cards[i].addEventListener("click", function () {
+        var panel = this.nextElementSibling;
+        panel.style.display = (panel.style.display === "block") ? "none" : "block";
+    });
+}
+
+/* الشات */
+function sendChat() {
+    let box = document.getElementById("chatBox");
+    let txt = document.getElementById("chatInput").value;
+    if (txt === "") return;
+
+    let msg = document.createElement("div");
+    msg.className = "chat-msg";
+    msg.textContent = "العميل: " + txt;
+    box.appendChild(msg);
+
+    document.getElementById("chatInput").value = "";
+    box.scrollTop = box.scrollHeight;
+}
+
+/* فتح صفحة الدفع */
+function pay(name, price) {
+    document.body.scrollTop = 0;
+    document.documentElement.scrollTop = 0;
+
+    document.getElementById("payPage").style.display = "block";
+
+    document.getElementById("pName").textContent = "المنتج: " + name;
+    document.getElementById("pPrice").textContent = "السعر: " + price + " ريال";
+
+    /* إخفاء المتجر */
+    let all = document.querySelectorAll(".card, .panel, header");
+    all.forEach(e => e.style.display = "none");
+}
+
+/* إنهاء الدفع */
+function finishPay() {
+    document.getElementById("doneMsg").textContent = "✔ تم استقبال الطلب وسيتم التواصل معك خلال دقائق!";
+}
+
+/* العودة للمتجر */
+function backStore() {
+    let all = document.querySelectorAll(".card, .panel, header");
+    all.forEach(e => e.style.display = "block");
+
+    document.getElementById("payPage").style.display = "none";
+}
+
+</script>
+
+</body>
+</html>
